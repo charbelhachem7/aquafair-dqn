@@ -25,7 +25,7 @@ class RandomAgent(BaselineAgent):
     """Uniform over the 6 actions, with its own RNG."""
     name="random"
     def __init__(self,seed=0):
-        self.rng=np.random.default.rng(seed)
+        self.rng=np.random.default_rng(seed)
     def predict(self,obs):
         return int(self.rng.integers(6))
     
