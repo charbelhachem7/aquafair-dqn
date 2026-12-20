@@ -1,0 +1,36 @@
+{
+  "name": "tune2_beta0_seed0",
+  "beta": 0.0,
+  "seed": 0,
+  "timesteps": 300000,
+  "minutes": 3.48,
+  "cpu": "x86_64",
+  "logical_cores": 2,
+  "hyperparams": {
+    "learning_rate": 0.0001,
+    "buffer_size": 100000,
+    "learning_starts": 2000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.3,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "gamma": 0.99,
+    "policy_kwargs": {
+      "net_arch": [
+        64,
+        64
+      ]
+    }
+  },
+  "metrics_on_eval_seeds": {
+    "unmet_share": 0.3087403882044687,
+    "worst_served": 0.5103597289704705,
+    "jain": 0.9592205056422557,
+    "total_waste": 3.7235626478913515,
+    "hospital_short_hours": 10.75,
+    "episode_return": -23.554195477936517
+  }
+}

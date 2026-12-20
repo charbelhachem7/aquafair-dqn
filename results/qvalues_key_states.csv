@@ -1,0 +1,81 @@
+state,beta,seed,N1,N2,N3,N4,Split,Save,chosen
+"N2 has been starved, N1 is full",0,0,-3.789,-3.418,-3.711,-4.204,-3.5,-3.6,N2
+"N2 has been starved, N1 is full",0,1,-3.524,-3.247,-3.559,-3.933,-3.313,-3.539,N2
+"N2 has been starved, N1 is full",0,2,-3.868,-3.634,-3.949,-4.294,-3.718,-3.838,N2
+"N2 has been starved, N1 is full",0,3,-3.525,-3.218,-3.447,-4.022,-3.344,-3.644,N2
+"N2 has been starved, N1 is full",0,4,-3.525,-3.302,-3.557,-4.21,-3.47,-3.71,N2
+"N2 has been starved, N1 is full",1,0,-5.068,-4.683,-5.129,-5.458,-4.772,-5.129,N2
+"N2 has been starved, N1 is full",1,1,-3.694,-3.483,-3.807,-4.429,-3.565,-3.732,N2
+"N2 has been starved, N1 is full",1,2,-4.809,-4.437,-4.774,-5.377,-4.639,-4.69,N2
+"N2 has been starved, N1 is full",1,3,-4.022,-3.644,-4.117,-4.771,-3.703,-4.04,N2
+"N2 has been starved, N1 is full",1,4,-4.654,-4.327,-4.744,-5.059,-4.479,-4.869,N2
+"N2 has been starved, N1 is full",5,0,-6.14,-5.616,-6.37,-7.213,-5.994,-6.371,N2
+"N2 has been starved, N1 is full",5,1,-4.455,-4.122,-4.399,-4.885,-4.214,-4.411,N2
+"N2 has been starved, N1 is full",5,2,-7.075,-5.579,-6.734,-7.39,-6.466,-6.513,N2
+"N2 has been starved, N1 is full",5,3,-4.497,-4.046,-4.988,-4.775,-4.458,-4.361,N2
+"N2 has been starved, N1 is full",5,4,-6.989,-6.31,-6.913,-7.843,-6.629,-7.067,N2
+"N2 has been starved, N1 is full",20,0,-10.77,-7.927,-11.327,-12.382,-9.869,-10.069,N2
+"N2 has been starved, N1 is full",20,1,-8.38,-6.132,-8.85,-9.701,-7.956,-7.873,N2
+"N2 has been starved, N1 is full",20,2,-9.276,-6.947,-8.137,-9.244,-8.269,-8.097,N2
+"N2 has been starved, N1 is full",20,3,-9.246,-7.224,-9.542,-9.706,-8.388,-8.96,N2
+"N2 has been starved, N1 is full",20,4,-8.192,-6.119,-9.389,-8.524,-7.457,-7.415,N2
+"Outage, little water left",0,0,-19.202,-19.28,-19.353,-19.368,-19.168,-19.107,Save
+"Outage, little water left",0,1,-16.285,-16.685,-16.529,-16.636,-16.375,-16.531,N1
+"Outage, little water left",0,2,-16.709,-16.931,-16.838,-16.855,-16.599,-16.823,Split
+"Outage, little water left",0,3,-18.325,-18.546,-18.515,-18.797,-18.305,-18.432,Split
+"Outage, little water left",0,4,-19.425,-19.563,-19.656,-19.698,-19.387,-19.486,Split
+"Outage, little water left",1,0,-19.117,-19.335,-19.384,-19.449,-19.049,-19.29,Split
+"Outage, little water left",1,1,-16.979,-17.258,-17.175,-17.437,-17.009,-16.951,Save
+"Outage, little water left",1,2,-19.154,-19.469,-19.311,-19.519,-19.166,-19.137,Save
+"Outage, little water left",1,3,-18.9,-18.85,-18.902,-19.179,-18.797,-18.8,Split
+"Outage, little water left",1,4,-19.075,-19.409,-19.689,-19.58,-19.156,-19.328,N1
+"Outage, little water left",5,0,-19.658,-19.578,-19.924,-20.136,-19.665,-19.585,N2
+"Outage, little water left",5,1,-18.433,-18.762,-18.63,-19.128,-18.388,-18.322,Save
+"Outage, little water left",5,2,-19.765,-19.977,-19.96,-20.488,-19.776,-19.723,Save
+"Outage, little water left",5,3,-18.973,-18.921,-19.092,-19.56,-18.958,-18.876,Save
+"Outage, little water left",5,4,-20.529,-20.601,-20.568,-21.313,-20.401,-20.625,Split
+"Outage, little water left",20,0,-23.662,-23.493,-24.008,-24.82,-23.709,-23.591,N2
+"Outage, little water left",20,1,-20.006,-20.187,-20.566,-21.032,-20.216,-19.94,Save
+"Outage, little water left",20,2,-23.032,-22.876,-23.308,-24.123,-23.076,-22.758,Save
+"Outage, little water left",20,3,-19.184,-18.945,-19.678,-19.478,-19.402,-19.055,N2
+"Outage, little water left",20,4,-21.987,-21.944,-21.636,-22.531,-21.621,-21.633,Split
+"Reservoir full, supply on",0,0,-3.77,-3.613,-3.823,-4.52,-3.604,-3.576,Save
+"Reservoir full, supply on",0,1,-2.846,-2.856,-3.073,-3.412,-2.821,-2.862,Split
+"Reservoir full, supply on",0,2,-3.971,-3.895,-4.039,-4.377,-3.832,-3.907,Split
+"Reservoir full, supply on",0,3,-2.732,-2.677,-3.142,-3.423,-2.719,-2.975,N2
+"Reservoir full, supply on",0,4,-3.572,-3.575,-3.636,-4.393,-3.585,-4.079,N1
+"Reservoir full, supply on",1,0,-4.395,-4.323,-4.589,-4.72,-4.304,-4.568,Split
+"Reservoir full, supply on",1,1,-2.188,-2.239,-2.329,-2.925,-2.181,-2.331,Split
+"Reservoir full, supply on",1,2,-3.826,-3.857,-3.542,-4.259,-3.772,-3.74,N3
+"Reservoir full, supply on",1,3,-2.29,-2.302,-2.559,-3.157,-2.196,-2.468,Split
+"Reservoir full, supply on",1,4,-4.596,-4.784,-4.875,-5.291,-4.704,-5.212,N1
+"Reservoir full, supply on",5,0,-5.002,-4.848,-5.029,-5.53,-4.927,-5.259,N2
+"Reservoir full, supply on",5,1,-4.247,-4.458,-4.519,-4.569,-4.129,-4.295,Split
+"Reservoir full, supply on",5,2,-3.576,-3.333,-3.775,-3.836,-3.589,-3.524,N2
+"Reservoir full, supply on",5,3,-3.113,-3.115,-3.448,-3.35,-3.107,-3.131,Split
+"Reservoir full, supply on",5,4,-4.845,-4.684,-4.906,-5.501,-4.652,-4.829,Split
+"Reservoir full, supply on",20,0,-3.504,-3.257,-4.254,-4.488,-3.095,-3.398,Split
+"Reservoir full, supply on",20,1,-2.58,-2.579,-2.775,-3.733,-2.319,-2.664,Split
+"Reservoir full, supply on",20,2,-4.036,-4.181,-4.231,-4.762,-4.109,-4.21,N1
+"Reservoir full, supply on",20,3,-2.489,-2.331,-3.001,-3.418,-2.427,-2.59,N2
+"Reservoir full, supply on",20,4,-3.772,-3.896,-4.458,-5.059,-3.836,-3.922,N1
+Hospital tank empty,0,0,-3.841,-3.807,-4.155,-4.462,-3.678,-3.993,Split
+Hospital tank empty,0,1,-3.57,-3.663,-3.71,-4.18,-3.45,-3.8,Split
+Hospital tank empty,0,2,-3.843,-3.898,-4.018,-4.305,-3.684,-3.957,Split
+Hospital tank empty,0,3,-3.249,-3.281,-3.524,-3.818,-3.178,-3.494,Split
+Hospital tank empty,0,4,-3.71,-3.788,-3.976,-4.448,-3.665,-4.142,Split
+Hospital tank empty,1,0,-4.635,-4.576,-4.932,-5.261,-4.45,-4.988,Split
+Hospital tank empty,1,1,-3.139,-3.26,-3.406,-3.945,-3.111,-3.422,Split
+Hospital tank empty,1,2,-4.357,-4.415,-4.498,-5.033,-4.272,-4.449,Split
+Hospital tank empty,1,3,-3.614,-3.586,-3.866,-4.459,-3.41,-3.862,Split
+Hospital tank empty,1,4,-4.132,-4.2,-4.554,-4.818,-4.048,-4.58,Split
+Hospital tank empty,5,0,-5.083,-5.058,-5.497,-5.988,-4.991,-5.478,Split
+Hospital tank empty,5,1,-3.749,-3.905,-3.788,-4.262,-3.455,-3.82,Split
+Hospital tank empty,5,2,-4.644,-4.787,-5.033,-5.333,-4.529,-4.797,Split
+Hospital tank empty,5,3,-3.886,-3.966,-4.429,-4.492,-3.8,-4.208,Split
+Hospital tank empty,5,4,-5.674,-5.693,-5.814,-6.594,-5.482,-5.936,Split
+Hospital tank empty,20,0,-4.795,-4.666,-5.414,-5.861,-4.438,-5.044,Split
+Hospital tank empty,20,1,-3.145,-3.032,-3.732,-3.982,-2.75,-3.141,Split
+Hospital tank empty,20,2,-5.479,-5.368,-5.808,-6.386,-5.243,-5.464,Split
+Hospital tank empty,20,3,-3.333,-3.227,-3.893,-3.877,-3.006,-3.471,Split
+Hospital tank empty,20,4,-4.023,-4.161,-4.772,-4.529,-3.738,-4.169,Split
