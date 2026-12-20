@@ -30,7 +30,8 @@ python scripts/evaluate.py           # final test on seeds 20000-20099, results 
 python scripts/analyze_actions.py    # action frequencies
 python scripts/plot.py               # learning curves and comparison figures
 python scripts/analyze_qvalues.py    # Q-values and training stability
-python scripts/pick_episodes.py --beta 5 --train-seed 0   # good, typical and failed test episodes
+python scripts/analyze_supply.py     # supply hours and the worst episode
+python scripts/pick_episodes.py --beta 5 --train-seed 1   # good, typical and failed test episodes
 python scripts/make_gif.py           # GIF of one test episode
 ```
 
@@ -43,7 +44,7 @@ python scripts/make_gif.py           # GIF of one test episode
 | `analyze_actions.py` | `evaluate.py` | `results/action_frequencies.csv`, `results/figures/action_frequencies.png` | 2 s |
 | `plot.py` | models, logs, `evaluate.py` | `learning_curves.png`, `strategy_comparison.png`, `neighborhood_service.png`, `tank_levels.png`; `results/beta_effect.csv`, `results/neighborhood_service.csv` | 1 min |
 | `analyze_qvalues.py` | models, logs | `qvalues_key_states.png`, `q_predicted_vs_obtained.png`, `training_stability.png`; `results/qvalues_key_states.csv`, `results/q_predicted_vs_obtained.csv`, `results/training_stability.csv`, `results/water_hoarding.csv` | 1.5 min |
-| `pick_episodes.py` | models | `results/figures/episode_{good,typical,failed}_beta5_seed0.png`, `results/episode_selection_beta5_seed0.csv`; prints the `make_gif.py` command for each episode | 10 s |
+| `pick_episodes.py` | models | `results/figures/episode_{good,typical,failed}_beta5_seed1.png`, `results/episode_selection_beta5_seed1.csv`; prints the `make_gif.py` command for each episode | 10 s |
 | `make_gif.py` | models (with `--model`) | `results/figures/episode.gif` | 10 s |
 
 \* Training times come from the cloud machine used for the 20 runs (Intel Xeon 2.30 GHz, 2 cores). The other times were measured on a laptop. Figures go to `results/figures/`.
@@ -54,7 +55,7 @@ Other useful commands:
 python scripts/train.py --beta 0 --seed 0                       # train one agent (300,000 steps)
 python scripts/train.py --beta 0 --seed 0 --timesteps 5000 --tag test   # quick test run (prefix "test", not used in the results)
 python scripts/train_all.py --seeds 0 1 2                       # fallback plan: 3 seeds instead of 5
-python scripts/make_gif.py --model models/dqn_beta5_seed0.zip --beta 5 --seed 20066   # GIF of a DQN agent instead of a rule
+python scripts/make_gif.py --model models/dqn_beta5_seed1.zip --beta 5 --seed 20042   # GIF of a DQN agent instead of a rule
 python -m aquafair.dummy_env                                    # self-test of the dummy env
 ```
 
