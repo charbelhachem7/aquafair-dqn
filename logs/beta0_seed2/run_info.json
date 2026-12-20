@@ -1,0 +1,36 @@
+{
+  "name": "beta0_seed2",
+  "beta": 0,
+  "seed": 2,
+  "timesteps": 300000,
+  "minutes": 3.35,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cores": 2,
+  "hyperparams": {
+    "learning_rate": 0.0005,
+    "buffer_size": 100000,
+    "learning_starts": 2000,
+    "batch_size": 64,
+    "train_freq": 4,
+    "gradient_steps": 1,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.3,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05,
+    "gamma": 0.99,
+    "policy_kwargs": {
+      "net_arch": [
+        64,
+        64
+      ]
+    }
+  },
+  "metrics_on_eval_seeds": {
+    "unmet_share": 0.2968802312565132,
+    "worst_served": 0.5356931026216161,
+    "jain": 0.9623895039209387,
+    "total_waste": 3.3237116836546625,
+    "hospital_short_hours": 12.25,
+    "episode_return": -22.801240376446913
+  }
+}
