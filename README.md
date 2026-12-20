@@ -31,6 +31,8 @@ python scripts/analyze_actions.py    # action frequencies
 python scripts/plot.py               # learning curves and comparison figures
 python scripts/analyze_qvalues.py    # Q-values and training stability
 python scripts/analyze_supply.py     # supply hours and the worst episode
+python scripts/analyze_behavior.py   # actions with and without supply, results by outage hours
+python scripts/water_budget.py       # water available and the shortage no strategy can avoid
 python scripts/pick_episodes.py --beta 5 --train-seed 1   # good, typical and failed test episodes
 python scripts/make_gif.py           # GIF of one test episode
 ```
@@ -44,6 +46,8 @@ python scripts/make_gif.py           # GIF of one test episode
 | `analyze_actions.py` | `evaluate.py` | `results/action_frequencies.csv`, `results/figures/action_frequencies.png` | 2 s |
 | `plot.py` | models, logs, `evaluate.py` | `learning_curves.png`, `strategy_comparison.png`, `neighborhood_service.png`, `tank_levels.png`; `results/beta_effect.csv`, `results/neighborhood_service.csv` | 1 min |
 | `analyze_qvalues.py` | models, logs | `qvalues_key_states.png`, `q_predicted_vs_obtained.png`, `training_stability.png`; `results/qvalues_key_states.csv`, `results/q_predicted_vs_obtained.csv`, `results/training_stability.csv`, `results/water_hoarding.csv` | 1.5 min |
+| `analyze_behavior.py` | models | `results/actions_by_situation.csv`, `results/outage_groups.csv` | 1 min |
+| `water_budget.py` | — | (prints the water available and the lower bound on unmet demand) | 1 s |
 | `pick_episodes.py` | models | `results/figures/episode_{good,typical,failed}_beta5_seed1.png`, `results/episode_selection_beta5_seed1.csv`; prints the `make_gif.py` command for each episode | 10 s |
 | `make_gif.py` | models (with `--model`) | `results/figures/episode.gif` | 10 s |
 
@@ -63,6 +67,8 @@ python -m aquafair.dummy_env                                    # self-test of t
 - The tuning commands are in `results/tuning_log.md`.
 - `train_all.py` only trains runs whose model file is missing. To train one run again, delete its `.zip` in `models/` first.
 - The whole pipeline was re-run from a fresh clone on Dec 20: every command worked, and `evaluate.py` gave the same numbers as the committed results (differences below 10⁻¹³).
+
+The final report is `report/AquaFair_final_report.pdf`. The detailed report of each member is in the same folder.
 
 ## 3. Environment spec and design decisions
 

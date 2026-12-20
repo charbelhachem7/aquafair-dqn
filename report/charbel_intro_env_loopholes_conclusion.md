@@ -1,22 +1,12 @@
 # Introduction, environment, loopholes and conclusion (Charbel's sections)
 
-Draft for the report. Every number comes from the files in `results/`, from `aquafair/env.py`, or from `scripts/water_budget.py` (marked [budget]; run `python scripts/water_budget.py`, 1 s). Where the sections go in the final report:
-
-| Here | Final report |
-|---|---|
-| A. Introduction | 1 |
-| B. Related work | 2 (check who covers it) |
-| C. Problem and environment | 3, before Kris's "DQN settings" |
-| D. Loopholes | after Matteo's behavior section |
-| E. Conclusion | last |
-
-References are at the end. **Check each reference before submitting** (see the note there).
+Every number comes from the files in `results/`, from `aquafair/env.py`, or from `scripts/water_budget.py` (marked [budget]; run `python scripts/water_budget.py`, 1 s).
 
 ---
 
 ## A. Introduction
 
-In many cities, including in Lebanon, tap water does not arrive all day [8]. Supply stops for hours, and the utility must decide which neighborhood receives the little water that is left. This is a sequential decision under uncertainty: water sent now cannot be sent later, and nobody knows when the next outage will start or end.
+In many cities, tap water does not arrive all day [8]. In Lebanon, power cuts interrupt the pumping, and about 40% of the water produced is lost to leaks and illegal connections [12]. Supply stops for hours, and the utility must decide which neighborhood receives the little water that is left. This is a sequential decision under uncertainty: water sent now cannot be sent later, and nobody knows when the next outage will start or end.
 
 Two goals pull in opposite directions. **Efficiency** asks to deliver as much water as possible to the people who need it. **Fairness** asks that no neighborhood be left behind. They conflict when one neighborhood is expensive to serve, for example because its pipes leak.
 
@@ -35,11 +25,9 @@ We study this conflict with a deep Q-network (DQN) [1] that learns, hour by hour
 
 ## B. Related work
 
-> To check with the team: who writes this section? If nobody, this draft can be used. Keep it short.
-
 **DQN.** Mnih et al. [1] combined Q-learning with a neural network, a replay buffer and a target network, and learned to play Atari games from pixels. We use the Stable-Baselines3 implementation [2]. The max operator in the Q-learning target is known to overestimate values [5, 6]. Our Q-value analysis (Kris's section) checks whether this happens in our setting.
 
-**Reinforcement learning for water networks.** Deep reinforcement learning has been used to control pumps in water distribution systems in real time [7]. These works mostly minimize energy or keep pressure in a range. They do not study fairness between users, which is our focus.
+**Reinforcement learning for water networks.** Deep reinforcement learning has been used to control pumps in water distribution systems in real time [7]. That work is about running the pumps well. Our focus is who receives the water.
 
 **Intermittent supply.** Intermittent water supply is common in many countries and has known consequences for health and equity [8]. Our outage model (a two-state Markov chain) is a simple abstraction of it.
 
@@ -83,7 +71,7 @@ The reservoir holds 10 units, and at most 1.5 units can leave it in one hour. An
 | 4 | send the same amount, split equally between the four neighborhoods |
 | 5 | send nothing; the water stays in the reservoir |
 
-**Why so few actions.** DQN needs a small, discrete set of actions, and the assignment asked for exactly 6. A side effect matters for the results: at full flow, 1.425 units arrive in N3 or N4 (1.5 minus 5% loss), but their tanks hold only 1.2 and 0.6 units. Sending everything to the hospital therefore always wastes water, even when its tank is empty. The agents learned this: when the hospital's tank is empty, all 20 agents choose to split the water instead (`results/qvalues_key_states.csv`).
+**Why so few actions.** DQN needs a small, discrete set of actions. We chose 6: one per neighborhood, an equal split, and nothing. A side effect matters for the results: at full flow, 1.425 units arrive in N3 or N4 (1.5 minus 5% loss), but their tanks hold only 1.2 and 0.6 units. Sending everything to the hospital therefore always wastes water, even when its tank is empty. The agents learned this: when the hospital's tank is empty, all 20 agents choose to split the water instead (`results/qvalues_key_states.csv`).
 
 ### C.3 State (observation)
 
@@ -129,7 +117,7 @@ R_t = −α · WeightedUnmet_t − β · (1 − Jain(service ratios)) − λ · 
 
 **Why the hospital counts only in the reward.** The `info` dictionary and all our metrics count the hospital's unmet demand once, so that the metrics measure water, not our priorities.
 
-**Why these values of β.** For the β = 0 agents, the inequality term `1 − Jain` is only about 0.03 per hour on the test episodes, against an unmet-demand penalty of about 0.34 per hour (return −24.7 over 72 hours, of which 0.25 is waste; `results/results_table.csv`). β = 1 is therefore a small nudge, β = 5 makes fairness comparable to efficiency, and β = 20 makes it dominant.
+**Why these values of β.** For the β = 0 agents, the inequality term `1 − Jain` is only about 0.03 per hour on the test episodes, against an unmet-demand penalty of about 0.34 per hour (return −24.7 over 72 hours, of which 0.25 is waste; `results/results_table.csv`). With this behavior, the fairness penalty would be about a tenth of the unmet-demand penalty with β = 1, about half of it with β = 5, and about twice as large with β = 20.
 
 ### C.6 Episode end: terminated, not truncated
 
@@ -242,8 +230,6 @@ We built AquaFair, a small water-distribution environment with random outages, a
 
 ## References
 
-> **Check before submitting:** open each reference and check the authors, year and venue. [7] and [8] especially should be checked, since they were written from memory. [8] is a global review: if it doesn't mention Lebanon, either find a source for Lebanon or remove "including in Lebanon" from the first sentence.
-
 [1] V. Mnih et al., "Human-level control through deep reinforcement learning", *Nature*, vol. 518, pp. 529–533, 2015.
 
 [2] A. Raffin, A. Hill, A. Gleave, A. Kanervisto, M. Ernestus, N. Dormann, "Stable-Baselines3: Reliable Reinforcement Learning Implementations", *Journal of Machine Learning Research*, vol. 22, no. 268, pp. 1–8, 2021.
@@ -265,3 +251,5 @@ We built AquaFair, a small water-distribution environment with random outages, a
 [10] U. Siddique, P. Weng, M. Zimmer, "Learning Fair Policies in Multi-Objective (Deep) Reinforcement Learning with Average and Discounted Rewards", *ICML*, 2020.
 
 [11] F. Pardo, A. Tavakoli, V. Levdik, P. Kormushev, "Time Limits in Reinforcement Learning", *ICML*, 2018.
+
+[12] UNICEF Lebanon, "Lebanon's water supply system: on the verge of collapse", July 2021.
