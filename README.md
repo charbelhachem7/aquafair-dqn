@@ -150,7 +150,7 @@ DQN: mean ± standard deviation over the 5 training seeds (each seed averaged ov
 
 Main findings:
 
-- **DQN beats the hand-written rules.** On average every β leaves less demand unmet than the best rule (Space-aware, 34.4%). Two of the 20 single runs do not (β = 5 seed 0: 35.6%, β = 20 seed 2: 34.5%). On the worst-served neighborhood, all 20 runs (at least 48.9%) do better than every rule (at most 44.1%).
+- **DQN beats the hand-written rules.** On average every β leaves less demand unmet than the best rule (Space-aware, 34.4%). Two of the 20 single runs do not (β = 5 seed 0: 35.6%, β = 20 seed 2: 34.5%). On the worst-served neighborhood, all 20 runs (at least 48.9%) do better than every rule (at most 47.1%, the Lowest-ratio loophole rule).
 - **β = 1 has no detectable effect.** The inequality term is only about 0.02–0.03, so weighting it by 1 barely changes the reward.
 - **From β = 5, fairness has a price.** From β = 0 to β = 20 the worst-served neighborhood goes from 53.5% to 61.3% of its demand, mostly because the leaking N2 gets more water. Total unmet demand rises from 31.9% to 33.5%, and the hospital lacks water 20.9 instead of 15.6 hours per episode, because Jain's index treats all four neighborhoods equally (`results/beta_effect.csv`, exact permutation test on the seeds: p = 0.008 for these three changes at β = 20).
 - **Loopholes.** Always-A5 (never send water) leaves 97% of the demand unmet. The lowest-ratio rule reaches a near-perfect Jain's index (0.999) while leaving 51.5% of the demand unmet ("equal misery"), which is why Jain's index is always read next to unmet demand.
