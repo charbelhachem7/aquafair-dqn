@@ -48,7 +48,7 @@ def render_frame(hour, n_hours, levels, action, supply_on, label):
 
     ax.set_ylim(0, 1.08)
     ax.set_ylabel("Level (fraction of capacity)")
-    ax.set_title(f"{label}  |  hour {hour + 1}/{n_hours}", fontsize=11)
+    ax.set_title(f"{label}  |  hour {hour + 1}/{n_hours}", fontsize=11, pad=22)
 
     ax.text(0.02, 1.02, f"Action: {ACTION_TEXT[action]}", transform=ax.transAxes,
             fontsize=10, ha="left", va="bottom")
