@@ -1,6 +1,6 @@
 # Training, results and Q-values (Kris's sections)
 
-Draft for the report. Every number comes from the files in `results/`, produced by `train_all.py`, `evaluate.py`, `plot.py` and `analyze_qvalues.py`.
+Every number comes from the files in `results/`, produced by `train_all.py`, `evaluate.py`, `plot.py` and `analyze_qvalues.py`.
 
 **Main result.** Every DQN configuration beats the hand-written rules on average, on both unmet demand and the worst-served neighborhood. Raising β from 0 to 20 gives the worst-served neighborhood 61% of its demand instead of 53%. This has a price: total unmet demand rises from 31.9% to 33.5%, and the hospital neighborhood lacks water for 21 hours per episode instead of 16.
 
@@ -72,7 +72,7 @@ Change compared with β = 0. The p-value comes from an exact permutation test on
 | β = 5 | **+5.5 points (p = 0.048)** | +0.9 points (p = 0.34) | **+4.3 h (p = 0.008)** |
 | β = 20 | **+7.8 points (p = 0.008)** | **+1.6 points (p = 0.008)** | **+5.3 h (p = 0.008)** |
 
-- **β = 1 has no detectable effect.** The inequality term (1 − Jain) is only about 0.02 to 0.03 for the β = 0 agents, so multiplying it by 1 barely changes the reward.
+- **β = 1 has no detectable effect.** The inequality term (1 − Jain) is only about 0.03 per hour for the β = 0 agents, so multiplying it by 1 barely changes the reward.
 - **From β = 5, the agent changes who receives water.** The leaking neighborhood N2 goes from 54% of its demand (β = 0) to 63% (β = 5) and 64% (β = 20).
 - **N1 and the hospital neighborhood pay for it.** N1 goes from 77% to 68% and N4 from 79% to 72% between β = 0 and β = 20. N3 hardly changes.
 - **Why total unmet demand rises:** N2 loses 40% of the water sent to it, so each unit moved from another neighborhood to N2 serves less demand.
