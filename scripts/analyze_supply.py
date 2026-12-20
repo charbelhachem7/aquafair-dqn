@@ -3,7 +3,7 @@
 Run from the repo root, after train_all.py:
     python scripts/analyze_supply.py
 
-1. Plays the 100 test episodes with one agent (beta = 5, seed 0, the same agent as
+1. Plays the 100 test episodes with one agent (beta = 5, seed 1, the same agent as
    pick_episodes.py) and compares the hours with supply with the unmet demand.
 2. Plays the worst of these episodes again with every rule and all 20 agents.
 
@@ -33,7 +33,7 @@ from train import model_file  # noqa: E402
 from train_all import BETAS  # noqa: E402
 
 TEST_SEEDS = range(20_000, 20_100)
-BETA, TRAIN_SEED = 5, 0
+BETA, TRAIN_SEED = 5, 1
 
 
 def play(agent, beta, seed):
