@@ -16,16 +16,52 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+Tested with Python 3.11 and 3.13, Gymnasium 1.4.0, Stable-Baselines3 2.9.2, PyTorch 2.16.0 (CPU).
+
 ## 2. How to run
 
-Run everything from the repo root.
+Run every command from the repo root, with the virtual environment activated. The 20 trained models, their logs and all results are already in the repo, so any step can be run on its own without training again. In the order of the pipeline:
 
 ```powershell
-python scripts/check_env.py       # all environment checks (~30 s), must end with "All checks passed."
-python -m aquafair.dummy_env      # self-test of the dummy env (check_env + one episode)
+python scripts/check_env.py          # environment checks, must end with "All checks passed."
+python scripts/run_baselines.py      # hand-written rules on seeds 30000-30099, M2 checkpoint
+python scripts/train_all.py          # 20 models: beta 0, 1, 5, 20 x seeds 0-4 (skips the ones already trained)
+python scripts/evaluate.py           # final test on seeds 20000-20099, results tables
+python scripts/analyze_actions.py    # action frequencies
+python scripts/plot.py               # learning curves and comparison figures
+python scripts/analyze_qvalues.py    # Q-values and training stability
+python scripts/pick_episodes.py --beta 5 --train-seed 0   # good, typical and failed test episodes
+python scripts/make_gif.py           # GIF of one test episode
 ```
 
-(More commands as the scripts land.)
+| Command | Needs | Writes | Time* |
+|---|---|---|---|
+| `check_env.py` | — | (prints PASS/FAIL for each check) | 30 s |
+| `run_baselines.py` | — | `results/baselines_nontest.csv` | 5 s |
+| `train_all.py` | — | `models/dqn_beta{β}_seed{s}.zip`, `logs/beta{β}_seed{s}/` (evaluations, run info), `logs/tb/` (TD loss, ε), `results/training_runs.csv` | ~3.3 min per run on one core; 33 min for all 20 with 2 runs side by side |
+| `evaluate.py` | models | `results/results_table.csv`, `results/results_per_seed.csv`, `results/actions_beta{β}_seed{s}.npy` | 1 min |
+| `analyze_actions.py` | `evaluate.py` | `results/action_frequencies.csv`, `results/figures/action_frequencies.png` | 2 s |
+| `plot.py` | models, logs, `evaluate.py` | `learning_curves.png`, `strategy_comparison.png`, `neighborhood_service.png`, `tank_levels.png`; `results/beta_effect.csv`, `results/neighborhood_service.csv` | 1 min |
+| `analyze_qvalues.py` | models, logs | `qvalues_key_states.png`, `q_predicted_vs_obtained.png`, `training_stability.png`; `results/qvalues_key_states.csv`, `results/q_predicted_vs_obtained.csv`, `results/training_stability.csv`, `results/water_hoarding.csv` | 1.5 min |
+| `pick_episodes.py` | models | `results/figures/episode_{good,typical,failed}_beta5_seed0.png`, `results/episode_selection_beta5_seed0.csv`; prints the `make_gif.py` command for each episode | 10 s |
+| `make_gif.py` | models (with `--model`) | `results/figures/episode.gif` | 10 s |
+
+\* Training times come from the cloud machine used for the 20 runs (Intel Xeon 2.30 GHz, 2 cores). The other times were measured on a laptop. Figures go to `results/figures/`.
+
+Other useful commands:
+
+```powershell
+python scripts/train.py --beta 0 --seed 0                       # train one agent (300,000 steps)
+python scripts/train.py --beta 0 --seed 0 --timesteps 5000 --tag test   # quick test run (prefix "test", not used in the results)
+python scripts/train_all.py --seeds 0 1 2                       # fallback plan: 3 seeds instead of 5
+python scripts/make_gif.py --model models/dqn_beta5_seed0.zip --beta 5 --seed 20066   # GIF of a DQN agent instead of a rule
+python -m aquafair.dummy_env                                    # self-test of the dummy env
+```
+
+- `make_gif.py` without `--model` plays a hand-written rule (default: Space-aware, test seed 20000; choose another with `--agent`). With `--model`, give the matching `--beta`.
+- The tuning commands are in `results/tuning_log.md`.
+- `train_all.py` only trains runs whose model file is missing. To train one run again, delete its `.zip` in `models/` first.
+- The whole pipeline was re-run from a fresh clone on Dec 20: every command worked, and `evaluate.py` gave the same numbers as the committed results (differences below 10⁻¹³).
 
 ## 3. Environment spec and design decisions
 
@@ -95,4 +131,30 @@ The checks were themselves tested by injecting bugs one at a time into the env (
 
 ## 4. Results
 
-To be filled in.
+Final test: 100 episodes (seeds 20,000–20,099, never used for training or tuning), the **final model** of each of the 20 runs, greedy policy (`deterministic=True`). All numbers come from `results/results_table.csv`; the full analysis is in [report/kris_training_and_results.md](report/kris_training_and_results.md).
+
+| Agent | Unmet demand | Worst-served neighborhood receives | Jain's index | Waste (units) | Hospital short (hours) |
+|---|---|---|---|---|---|
+| Random | 50.1 ± 10.2% | 37.0 ± 10.2% | 0.939 ± 0.035 | 16.6 ± 4.9 | 23.6 ± 10.4 |
+| Round-robin | 44.4 ± 10.9% | 44.1 ± 9.9% | 0.960 ± 0.022 | 13.4 ± 3.7 | 21.6 ± 9.6 |
+| Max-shortage | 40.1 ± 12.1% | 36.8 ± 10.5% | 0.948 ± 0.038 | 8.1 ± 3.0 | 42.4 ± 8.2 |
+| Space-aware | 34.4 ± 12.7% | 29.6 ± 10.7% | 0.850 ± 0.073 | 0.6 ± 1.0 | 43.9 ± 12.3 |
+| Always-A5 (loophole check) | 97.1 ± 0.7% | 1.6 ± 0.7% | 0.878 ± 0.070 | 52.0 ± 13.3 | 68.6 ± 1.3 |
+| Lowest-ratio (loophole check) | 51.5 ± 9.8% | 47.1 ± 10.0% | 0.999 ± 0.002 | 17.3 ± 4.8 | 38.0 ± 6.6 |
+| **DQN, β = 0** | 31.9 ± 0.4% | 53.5 ± 3.7% | 0.968 ± 0.010 | 2.5 ± 0.6 | 15.6 ± 1.9 |
+| **DQN, β = 1** | 32.3 ± 1.2% | 54.7 ± 3.4% | 0.972 ± 0.010 | 2.6 ± 1.0 | 16.6 ± 3.6 |
+| **DQN, β = 5** | 32.8 ± 1.7% | 58.9 ± 2.7% | 0.986 ± 0.007 | 2.2 ± 0.7 | 19.9 ± 1.9 |
+| **DQN, β = 20** | 33.5 ± 0.6% | 61.3 ± 1.6% | 0.994 ± 0.003 | 2.0 ± 0.4 | 20.9 ± 1.8 |
+
+DQN: mean ± standard deviation over the 5 training seeds (each seed averaged over the 100 episodes). Rules: mean ± standard deviation over the 100 episodes (they have no training seed). The two kinds of ± are not comparable. Returns are not compared, because each β has its own reward scale.
+
+Main findings:
+
+- **DQN beats the hand-written rules.** On average every β leaves less demand unmet than the best rule (Space-aware, 34.4%). Two of the 20 single runs do not (β = 5 seed 0: 35.6%, β = 20 seed 2: 34.5%). On the worst-served neighborhood, all 20 runs (at least 48.9%) do better than every rule (at most 44.1%).
+- **β = 1 has no detectable effect.** The inequality term is only about 0.02–0.03, so weighting it by 1 barely changes the reward.
+- **From β = 5, fairness has a price.** From β = 0 to β = 20 the worst-served neighborhood goes from 53.5% to 61.3% of its demand, mostly because the leaking N2 gets more water. Total unmet demand rises from 31.9% to 33.5%, and the hospital lacks water 20.9 instead of 15.6 hours per episode, because Jain's index treats all four neighborhoods equally (`results/beta_effect.csv`, exact permutation test on the seeds: p = 0.008 for these three changes at β = 20).
+- **Loopholes.** Always-A5 (never send water) leaves 97% of the demand unmet. The lowest-ratio rule reaches a near-perfect Jain's index (0.999) while leaving 51.5% of the demand unmet ("equal misery"), which is why Jain's index is always read next to unmet demand.
+
+Figures in `results/figures/`: `learning_curves.png`, `strategy_comparison.png`, `neighborhood_service.png`, `tank_levels.png`, `action_frequencies.png`, `qvalues_key_states.png`, `q_predicted_vs_obtained.png`, `training_stability.png`, `episode.gif`.
+
+Training: 20 runs of 300,000 steps, 3.3 minutes per run on average on one core of an Intel Xeon 2.30 GHz (cloud machine, 2 cores, no GPU). Hyperparameters and tuning: `results/tuning_log.md`.
